@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:
     <button class="btn g" id="rst">Reiniciar datos</button>
     <div class="who"><div><b>Lievanos</b><small>Ing. Mecatrónico</small></div><span class="av">L</span></div>
   </header>
-  <div class="card" id="ih" hidden><h3>Instalar como app</h3><p class="s" id="it" style="font-size:13px;margin:6px 0 10px"></p><button class="btn g" id="ix">Entendido</button></div>
+  <div class="card" id="ih" hidden><h3>Instalar como app</h3><p class="s" id="it" style="font-size:13px;margin:6px 0 10px;white-space:pre-line"></p><button class="btn g" id="ix">Entendido</button></div>
 
   <section class="card hero" id="panel">
     <svg viewBox="0 0 400 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#3b82f6" stroke-width="1.2"><g opacity=".7"><rect x="150" y="30" width="60" height="100" rx="5"/><rect x="220" y="30" width="60" height="100" rx="5"/><rect x="290" y="30" width="90" height="100" rx="5"/></g><g fill="#2bd4ff" stroke="none"><circle cx="165" cy="48" r="3"/><circle cx="165" cy="62" r="3"/><circle cx="235" cy="48" r="3" fill="#34d399"/><circle cx="235" cy="62" r="3"/><circle cx="305" cy="48" r="3"/><circle cx="320" cy="48" r="3" fill="#f0589a"/></g><path d="M0 100H150M210 80H220M280 80H290M60 40V100M60 40H0M335 130V150" stroke="#2bd4ff" opacity=".6"/></svg>
@@ -224,7 +224,8 @@ const imsg=/iphone|ipad|ipod/i.test(ua)?'En Safari toca el botón Compartir y el
 if(!std)inst.hidden=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 addEventListener('appinstalled',()=>{inst.hidden=true;dp=null;$('#ih').hidden=true});
-inst.onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null}else{$('#it').textContent=imsg;$('#ih').hidden=false}};
+async function chk(){const r=[];for(const u of ['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','sw.js']){try{const x=await fetch(u,{cache:'no-store'});r.push((x.ok?'✓ ':'✗ ')+u+(x.ok?'':' (error '+x.status+')'))}catch(e){r.push('✗ '+u)}}r.push((navigator.serviceWorker&&navigator.serviceWorker.controller?'✓ ':'✗ ')+'service worker activo (si falla, recarga una vez)');return r.join('\n')}
+inst.onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null}else{$('#it').textContent=imsg+'\n\nRevisando archivos…';$('#ih').hidden=false;$('#it').textContent=imsg+'\n\nRevisión de archivos:\n'+await chk()}};
 $('#ix').onclick=()=>{$('#ih').hidden=true};
 paint();clock();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

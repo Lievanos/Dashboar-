@@ -23,6 +23,8 @@ Cada `git push` a `main` la vuelve a publicar.
 
 ## Instalarla como app
 
+La app trae un botón **Instalar app** arriba a la derecha. Si tu navegador no permite instalar con un toque, el botón muestra los pasos. También puedes hacerlo a mano:
+
 - **Android (Chrome):** menú ⋮ → *Instalar app* o *Agregar a la pantalla principal*.
 - **iPhone (Safari):** botón Compartir → *Agregar a inicio*.
 - **Computadora (Chrome o Edge):** icono de instalar en la barra de direcciones.
@@ -38,3 +40,7 @@ Edita `index.html`, haz commit y push. Si no ves los cambios en el celular, sube
 ## Desarrollo local
 
 Abre una terminal en la carpeta y corre `python3 -m http.server 8000`; luego entra a `http://localhost:8000`. (El service worker no funciona abriendo el archivo con doble clic.)
+
+## Si no deja instalar
+
+Toca **Instalar app** dentro de la app: muestra una revisión de archivos. Cada línea con ✗ es un archivo que falta en el repo (`manifest.webmanifest`, `icons/icon-192.png`, `icons/icon-512.png` o `sw.js`) y hay que subirlo a la raíz, con la misma estructura de carpetas.

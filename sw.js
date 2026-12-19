@@ -1,9 +1,10 @@
 // Sube el número de versión cuando quieras forzar la actualización de la caché.
-const V = 'panel-v2';
+const V = 'panel-v3';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(ARCHIVOS)));
+  // Cada archivo se guarda por separado: si uno falta, el service worker igual se instala.
+  e.waitUntil(caches.open(V).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => {})))));
   self.skipWaiting();
 });
 
