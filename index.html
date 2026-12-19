@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:inherit}
 .btn{border:0;border-radius:10px;padding:8px 12px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--bl),var(--pu));cursor:pointer;box-shadow:0 0 14px rgba(59,130,246,.45)}
 .btn.g{background:rgba(59,130,246,.18);box-shadow:0 0 0 1px var(--ln);color:var(--mu);font-weight:500}
 main{padding:16px 22px 28px;display:grid;gap:14px;align-content:start;min-width:0}
-.top{display:flex;gap:14px;align-items:center}
+.top{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
 .top input{flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:rgba(10,24,80,.55);outline:0}
 .top input:focus,.add input:focus,#match:focus,#area:focus{border-color:var(--cy);box-shadow:0 0 0 2px rgba(43,212,255,.25)}
 .who{display:flex;gap:10px;align-items:center;white-space:nowrap}.who small{display:block;color:var(--mu);font-size:11px}
@@ -88,9 +88,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:
 <main>
   <header class="top">
     <input id="q" type="search" placeholder="Buscar tareas, proyectos o postulaciones…" aria-label="Buscar">
+    <button class="btn" id="inst" hidden>Instalar app</button>
     <button class="btn g" id="rst">Reiniciar datos</button>
     <div class="who"><div><b>Lievanos</b><small>Ing. Mecatrónico</small></div><span class="av">L</span></div>
   </header>
+  <div class="card" id="ih" hidden><h3>Instalar como app</h3><p class="s" id="it" style="font-size:13px;margin:6px 0 10px"></p><button class="btn g" id="ix">Entendido</button></div>
 
   <section class="card hero" id="panel">
     <svg viewBox="0 0 400 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#3b82f6" stroke-width="1.2"><g opacity=".7"><rect x="150" y="30" width="60" height="100" rx="5"/><rect x="220" y="30" width="60" height="100" rx="5"/><rect x="290" y="30" width="90" height="100" rx="5"/></g><g fill="#2bd4ff" stroke="none"><circle cx="165" cy="48" r="3"/><circle cx="165" cy="62" r="3"/><circle cx="235" cy="48" r="3" fill="#34d399"/><circle cx="235" cy="62" r="3"/><circle cx="305" cy="48" r="3"/><circle cx="320" cy="48" r="3" fill="#f0589a"/></g><path d="M0 100H150M210 80H220M280 80H290M60 40V100M60 40H0M335 130V150" stroke="#2bd4ff" opacity=".6"/></svg>
@@ -190,18 +192,18 @@ $('#proj').onclick=e=>{const r=e.target.closest('.tr');if(!r)return;const b=r.ge
 $('#jobs').onclick=e=>{const d=e.target.closest('[data-del]');if(d)S.jobs.splice(+d.dataset.del,1);else{const c=e.target.closest('.chip');if(!c)return;const j=S.jobs[+c.dataset.i];j.s=(j.s+1)%4}paint()};
 $('#habits').onclick=e=>{const d=e.target.closest('.dot');if(!d)return;S.habits[+d.dataset.r][1][+d.dataset.i]^=1;paint()};
 const addT=()=>{const v=$('#nt').value.trim();if(v){S.tasks.push({t:v,d:0});$('#nt').value='';paint()}},addJ=()=>{const v=$('#nj').value.trim();if(v){S.jobs.push({c:v,s:0});$('#nj').value='';paint()}};
-$('#at').onclick=addT;$('#aj').onclick=addJ;$('#nt').onkeydown=e=>e.key=='Enter'&&addT();$('#nj').onkeydown=e=>e.key=='Enter'&&addJ();
+$('#at').onclick=addT;$('#aj').onclick=addJ;$('#nt').onkeydown=e=>{if(e.key==='Enter')addT()};$('#nj').onkeydown=e=>{if(e.key==='Enter')addJ()};
 $('#q').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('.q').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(v)?'':'none')};
 $('#mt').onclick=e=>{const d=e.target.closest('[data-del]');if(d)S.matches.splice(+d.dataset.del,1);else{const r=e.target.closest('.tk');if(!r)return;S.matches[+r.dataset.i].v^=1}paint()};
 const addM=()=>{const v=$('#mn').value.trim();if(v){S.matches.push({t:v,d:+$('#md').value,h:$('#mh').value});$('#mn').value='';paint()}};
-$('#am').onclick=addM;$('#mn').onkeydown=e=>e.key=='Enter'&&addM();
+$('#am').onclick=addM;$('#mn').onkeydown=e=>{if(e.key==='Enter')addM()};
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 $('#il').onclick=e=>{const d=e.target.closest('[data-del]');if(d)S.ideas.splice(+d.dataset.del,1);else{const c=e.target.closest('.chip');if(!c)return;const x=S.ideas[+c.dataset.i];x.s=(x.s+1)%3}paint()};
 const addI=()=>{const v=$('#in').value.trim();if(v){S.ideas.push({t:v,k:$('#ik').value,s:0});$('#in').value='';paint()}};
-$('#ai').onclick=addI;$('#in').onkeydown=e=>e.key=='Enter'&&addI();
+$('#ai').onclick=addI;$('#in').onkeydown=e=>{if(e.key==='Enter')addI()};
 $('#pl').onclick=e=>{const d=e.target.closest('[data-del]');if(d){S.plans.splice(+d.dataset.del,1);paint()}};
 const addP=()=>{const v=$('#pn').value.trim(),d=$('#pd').value;if(v&&d){S.plans.push({t:v,d,k:$('#pk').value,y:$('#py').checked?1:0});$('#pn').value='';$('#py').checked=false;paint()}};
-$('#ap').onclick=addP;$('#pn').onkeydown=e=>e.key=='Enter'&&addP();
+$('#ap').onclick=addP;$('#pn').onkeydown=e=>{if(e.key==='Enter')addP()};
 const dkey=dk(new Date()),de=S.diary[dkey]||{};$('#dr').value=de.r||'';$('#dl').value=de.l||'';
 const sd=()=>{S.diary[dkey]={r:$('#dr').value,l:$('#dl').value};save()};$('#dr').oninput=sd;$('#dl').oninput=sd;
 const DQ=['¿Qué hice hoy que me acerca a titularme?','¿Qué agradezco de hoy?','¿Qué me quitó energía hoy y qué puedo soltar?','¿Qué aprendí hoy?','¿A quién quiero escribirle o agradecerle?','¿Qué haría mañana si no tuviera miedo?','¿Qué hábito mantuve hoy aunque no tenía ganas?'];
@@ -217,6 +219,13 @@ $('#hi').textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+
 $('#ranch').textContent=dd?`Faltan ${dd} ${dd==1?'día':'días'}`:'Es hoy';
 const Q=['El alma toma el color de sus pensamientos.','Lo que se interpone en el camino se convierte en el camino.','Haz cada cosa como si fuera la última de tu vida.'];
 $('#qt').textContent='“'+Q[Math.floor(Date.now()/864e5)%Q.length]+'”';
+let dp=null;const inst=$('#inst'),std=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ua=navigator.userAgent;
+const imsg=/iphone|ipad|ipod/i.test(ua)?'En Safari toca el botón Compartir y elige “Agregar a inicio”.':/android/i.test(ua)?'En Chrome abre el menú ⋮ y elige “Instalar app” o “Agregar a la pantalla principal”.':'En Chrome o Edge usa el icono de instalar que aparece en la barra de direcciones, o el menú ⋮ y “Instalar”.';
+if(!std)inst.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>{inst.hidden=true;dp=null;$('#ih').hidden=true});
+inst.onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null}else{$('#it').textContent=imsg;$('#ih').hidden=false}};
+$('#ix').onclick=()=>{$('#ih').hidden=true};
 paint();clock();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

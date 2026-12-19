@@ -1,5 +1,5 @@
 // Sube el número de versión cuando quieras forzar la actualización de la caché.
-const V = 'panel-v1';
+const V = 'panel-v2';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
